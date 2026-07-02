@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task 02 - Stopwatch</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#181828,#23233d);
+overflow:hidden;
+}
+
+/* Background Glow */
+
+body::before{
+content:'';
+position:absolute;
+width:350px;
+height:350px;
+background:#00d4ff33;
+border-radius:50%;
+top:-120px;
+left:-120px;
+filter:blur(90px);
+}
+
+body::after{
+content:'';
+position:absolute;
+width:300px;
+height:300px;
+background:#ff4b5c33;
+border-radius:50%;
+bottom:-120px;
+right:-120px;
+filter:blur(100px);
+}
+
+.container{
+
+position:relative;
+z-index:1;
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(12px);
+
+padding:40px;
+
+border-radius:20px;
+
+width:420px;
+
+text-align:center;
+
+box-shadow:0 15px 35px rgba(0,0,0,.4);
+
+}
+
+h1{
+
+font-size:42px;
+
+margin-bottom:25px;
+
+letter-spacing:2px;
+
+}
+
+.display{
+
+font-size:50px;
+
+font-weight:700;
+
+margin:30px 0;
+
+letter-spacing:3px;
+
+}
+
+.buttons{
+
+display:flex;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+gap:15px;
+
+margin-bottom:30px;
+
+}
+
+button{
+
+padding:12px 22px;
+
+font-size:16px;
+
+border:none;
+
+border-radius:30px;
+
+cursor:pointer;
+
+transition:.3s;
+
+font-weight:600;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+}
+
+.start{
+
+background:#00d4ff;
+
+color:#111;
+
+}
+
+.pause{
+
+background:#ffc107;
+
+}
+
+.reset{
+
+background:#ff4b5c;
+
+color:white;
+
+}
+
+.lap{
+
+background:#4CAF50;
+
+color:white;
+
+}
+
+ul{
+
+list-style:none;
+
+max-height:220px;
+
+overflow-y:auto;
+
+text-align:left;
+
+padding-right:5px;
+
+}
+
+ul::-webkit-scrollbar{
+
+width:6px;
+
+}
+
+ul::-webkit-scrollbar-thumb{
+
+background:#555;
+
+border-radius:20px;
+
+}
+
+li{
+
+background:rgba(255,255,255,.08);
+
+padding:12px;
+
+margin-bottom:10px;
+
+border-radius:8px;
+
+display:flex;
+
+justify-content:space-between;
+
+}
+
+@media(max-width:500px){
+
+.container{
+
+width:92%;
+
+padding:30px 20px;
+
+}
+
+.display{
+
+font-size:38px;
+
+}
+
+button{
+
+width:45%;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⏱ STOPWATCH</h1>
+
+<div class="display" id="display">
+
+00:00:00
+
+</div>
+
+<div class="buttons">
+
+<button class="start" onclick="startTimer()">
+Start
+</button>
+
+<button class="pause" onclick="pauseTimer()">
+Pause
+</button>
+
+<button class="reset" onclick="resetTimer()">
+Reset
+</button>
+
+<button class="lap" onclick="lapTime()">
+Lap
+</button>
+
+</div>
+
+<ul id="laps"></ul>
+
+</div>
+
+<script>
+
+let seconds=0;
+let minutes=0;
+let hours=0;
+
+let timer=null;
+
+function updateDisplay(){
+
+let h=hours<10?"0"+hours:hours;
+let m=minutes<10?"0"+minutes:minutes;
+let s=seconds<10?"0"+seconds:seconds;
+
+document.getElementById("display").innerHTML=
+`${h}:${m}:${s}`;
+
+}
+
+function watch(){
+
+seconds++;
+
+if(seconds==60){
+
+seconds=0;
+minutes++;
+
+}
+
+if(minutes==60){
+
+minutes=0;
+hours++;
+
+}
+
+updateDisplay();
+
+}
+
+function startTimer(){
+
+if(timer!==null)return;
+
+timer=setInterval(watch,1000);
+
+}
+
+function pauseTimer(){
+
+clearInterval(timer);
+
+timer=null;
+
+}
+
+function resetTimer(){
+
+clearInterval(timer);
+
+timer=null;
+
+seconds=0;
+minutes=0;
+hours=0;
+
+updateDisplay();
+
+document.getElementById("laps").innerHTML="";
+
+}
+
+function lapTime(){
+
+if(timer===null)return;
+
+const lap=document.createElement("li");
+
+lap.innerHTML=
+`<span>Lap ${document.querySelectorAll("#laps li").length+1}</span>
+<span>${document.getElementById("display").innerHTML}</span>`;
+
+document.getElementById("laps").prepend(lap);
+
+}
+
+updateDisplay();
+
+</script>
+
+</body>
+</html>
